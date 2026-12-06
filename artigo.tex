@@ -11,6 +11,7 @@
 
      
 \sloppy
+\hyphenation{ATLAS MAXQDA QualCoder LivreAnalise}
 
 % Marcador do que ainda falta escrever. Aparece em negrito no PDF para nao
 % passar despercebido; apagar o \todo junto com o texto que o substituir.
@@ -19,12 +20,9 @@
 \title{LivreAn\'alise: A Free and Open Source Desktop Tool for\\ Qualitative Data Analysis}
 
 \author{Lucas Tito\inst{1}, Tiago Tito\inst{2},
-  Graziella Rodrigues\inst{2}, Jeferson Kenedy M. Vieira\inst{2}}
+  Graziella Lima\inst{2}, Jeferson Kenedy M. Vieira\inst{2}}
 
-
-% TODO confirmar: sua unidade/campus na UPE, e se o Kenedy assina pelo
-% Campus Quixada (e como ele assina nos dois artigos da trilha).
-\address{Universidade de Pernambuco (UPE) -- \todo{city}, PE -- Brazil
+\address{Universidade de Pernambuco (UPE) -- Recife, PE -- Brazil
 \nextinstitute
   Campus Quixad\'a -- Universidade Federal do Cear\'a (UFC)\\
   Quixad\'a, CE -- Brazil
@@ -37,100 +35,107 @@
 \maketitle
 
 \begin{abstract}
-  % Maximo 10 linhas. Formula: problema (as ferramentas da area sao pagas) +
-  % o que fizemos (ferramenta open source e local, com transcricao de video e
-  % export para IA) + resultado (o da oficina).
-  \todo{abstract, once the workshop results are in}
+  Marking passages in interviews and documents and organizing them into codes
+  serves many kinds of work, from qualitative studies across academia, industry
+  and government to literature mappings and reading notes. Yet the established
+  software for it is proprietary, and each free alternative leaves part of the
+  work out. This paper presents LivreAn\'alise, a free and open source desktop
+  application that covers the cycle in one place, from transcription of
+  audio and video to coding of text and PDFs, with project exchange with other tools
+  through the REFI-QDA standard and an export to any AI assistant, all running
+  locally. An
+  initial evaluation with prospective users shaped its next iterations, leading
+  to PDF support and to the planned comparison of independent codings.
 \end{abstract}
      
 % O bloco \begin{resumo} do template foi removido de proposito: o proprio
 % template diz que artigos em ingles apresentam apenas abstract.
 
-
 \section{Context}
 
-Qualitative coding is a central activity in Information Systems research. The
-researcher reads transcripts line by line, assigns codes to excerpts, groups
-codes into categories and themes, and revises that structure several times
-before arriving at a final set of findings \cite{braun:06}. Doing this by hand,
-in a word processor or a spreadsheet, does not scale past a handful of
-interviews.
+Marking passages and organizing them into codes underlies many kinds of work,
+from reading notes to literature mappings. One of the most visible is
+qualitative research, where academia increasingly meets practice:
+industry-academia collaboration has become a research subject in its own
+right, synthesised through qualitative coding \cite{garousi:16}, and
+many rest on interviews: academic and Microsoft researchers
+studying code review \cite{bacchelli:13} and data scientists in software teams
+\cite{kim:16}, or a public pension fund, two consultancies and researchers
+examining a large software programme, where 247 pages of group-interview
+transcripts were coded independently by three researchers and reconciled in
+joint meetings \cite{dingsoyr:18}. In each case transcripts are read line by line, excerpts
+are coded, and codes grouped into categories and themes and revised
+repeatedly \cite{braun:06}. When a second coder checks it, as in a study of
+practitioners from 30 companies \cite{gonzalez:23}, agreement is computed in
+ATLAS.ti.
 
-Software support for this activity exists, but it is almost entirely
-commercial. The established tools in the field, such as ATLAS.ti, NVivo and
-MAXQDA, are proprietary and sold under paid licenses.
-\todo{one sentence with the price and licensing model of each, student licenses
-included}
+Software support for this activity exists, but the established tools are
+proprietary. Among the tools listed in the research guides of three university
+libraries \cite{guia-oregon,guia-temple,guia-toronto}, a one-year academic
+license costs USD 336 for ATLAS.ti, EUR 242 for MAXQDA and USD 310 for QDA
+Miner \cite{preco-atlasti,preco-maxqda,preco-qdaminer}, and NVivo, Dedoose,
+Delve and Quirkos are likewise sold by license or subscription.
 Cost therefore becomes a factor in a methodological decision. Whether a
 researcher can code systematically ends up depending on license availability
 rather than on the design of the study.
 
-%The first author faced exactly this problem while writing his undergraduate
-%thesis. The analysis was carried out in ATLAS.ti, a paid tool, not by
-%preference but by elimination: the free alternatives available at the time
-%offered few features and dated interfaces.
-% TODO nomear as gratuitas testadas e dizer o que faltou em cada uma.
-% Sem isso esta frase e opiniao; com isso vira evidencia.
-
-Beyond cost, a further requirement shaped the design: the tool had to work with
-general-purpose AI assistants without embedding one. There is no model inside
-the application and no API key to configure. The researcher exports a context
-package and chooses what goes into it, from the code structure alone to a
-single document or the full project, and pastes it into whatever assistant they
-already use.
+Free alternatives exist, but none transcribes audio. Taguette, LibreQDA and
+ReQual have no transcription, and Magnolia, described by its own developer as
+experimental, offers only manual transcription. QualCoder is the closest, free, open source and able to code
+images, audio and video directly, but it no longer transcribes audio, so the
+transcript still has to be produced elsewhere \cite{qualcoder}.
 
 This paper reports the development of LivreAn\'alise, a free and open source
-desktop application for qualitative coding. Running on the researcher's own
-machine is a deliberate choice rather than a limitation: a tool with no server
+desktop application for qualitative coding. Running locally is a deliberate
+choice, not a limitation: a tool with no server
 to maintain has no running cost to pass on, which is what makes it sustainable
 as free software, and keeps the material local as a consequence.
 
 \section{Adopted Process}
 
 Development started in June 2026 and has followed an iterative and incremental
-approach, with four public releases to date; the version described here is
-0.7.0, from October 2026. The team is small: two developers, one of whom is the
+approach, with five public releases to date; the version described here is
+0.8.0, from December 2026. The team is small: two developers, one of whom is the
 first author and acts as maintainer, and one supervising researcher. The
 project is nevertheless set up to be worked on from outside it: the repository
 is public, development is tracked in open issues, and contributions arrive as
 pull requests reviewed by the maintainer.
 
-Three design decisions were taken at the outset and have constrained every
-choice since.
+Three design decisions, taken at the outset, have constrained every choice
+since.
 
 \textbf{The application runs locally, with no account and no server.} A project
-is a single file on the researcher's disk, so there is no infrastructure to pay
-for and no data leaving the machine. This also means the tool works offline.
+is a single file on the user's disk, so there is no infrastructure to pay
+for, no data leaving the machine, and the tool works offline.
 
-\textbf{The application embeds no AI model.} Rather than integrating a
+\textbf{The application embeds no AI model} and needs no API key. Rather than integrating a
 provider, which would imply a cost and a data transfer, the tool exports the analysis in a form that any external assistant can
-read. The integration is manual and deliberate: the researcher decides what
+read. The integration is manual and deliberate: the user decides what
 leaves the machine, and when.
 
 \textbf{The project format is interoperable.} Adopting REFI-QDA
 \cite{refiqda}, the open exchange standard for qualitative analysis software,
 means a project can be moved in and out of the other tools that implement the
-standard, so choosing this one is not a commitment that locks the researcher
+standard, so choosing this one is not a commitment that locks the user
 in.
-\todo{which of the tools surveyed read and write \texttt{.qdpx} today, and in
-which direction}
 
-The implementation is an Electron application written in TypeScript, with React
-and Tailwind in the interface. Project data is stored in SQLite, accessed
-through better-sqlite3 and Drizzle, in a single \texttt{.liva} file.
+The implementation is an Electron application written in TypeScript. Project
+data is stored in a local SQLite database, in a single \texttt{.liva} file.
 Transcription uses whisper.cpp with quantized Whisper models
-\cite{radford:23} in ggml format, and a bundled ffmpeg build extracts the audio
-track. Figure~\ref{fig:arquitetura} summarizes the architecture.
+\cite{radford:23}, a third of the download of the full ones, and a bundled
+ffmpeg extracts the audio track, so transcribing a video needs nothing else
+installed. Figure~\ref{fig:arquitetura} summarizes the architecture.
 
-Electron was chosen so that one codebase serves the three desktop platforms,
-which matters for a tool whose users are researchers rather than developers and
-who should not have to build anything. Every push to the main branch triggers a
-build on Linux, Windows and macOS runners in parallel, each producing the
-installers for its own platform, and the resulting AppImage, \texttt{.deb},
-\texttt{.exe} and \texttt{.dmg} files are published automatically as a release
-named after the version in the manifest. Linux and Windows are the platforms in
-regular use; the macOS installers are produced by the same pipeline but have
-not been tested on the platform itself.
+Electron was chosen so that one codebase, with an interface written in React
+and Tailwind, serves the three desktop platforms,
+which matters for a tool whose users are not necessarily developers and
+who should not have to build anything. Every push to the main branch builds the
+installers on Linux, Windows and macOS runners in parallel, each for its own
+platform, and the AppImage, \texttt{.deb}, \texttt{.exe} and \texttt{.dmg}
+files are published automatically as a release named after the manifest
+version. Linux and Windows are the platforms in
+regular use; the macOS installers come from the same pipeline but have not
+been tested on the platform itself.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[
@@ -140,20 +145,20 @@ not been tested on the platform itself.
   seta/.style={-latex, thick}
 ]
 \node[caixa, minimum width=78mm] (ui) {Interface (React, Tailwind)};
-\node[caixa, minimum width=78mm, below=5mm of ui] (main)
+\node[caixa, minimum width=78mm, below=3mm of ui] (main)
   {Main process (Electron)};
-\node[caixa, minimum width=24mm, below=8mm of main.south west, anchor=north west]
+\node[caixa, minimum width=24mm, below=5mm of main.south west, anchor=north west]
   (db) {SQLite\\ \texttt{.liva}};
-\node[caixa, minimum width=24mm, below=8mm of main] (whisper)
+\node[caixa, minimum width=24mm, below=5mm of main] (whisper)
   {whisper.cpp\\ + ffmpeg};
-\node[caixa, minimum width=24mm, below=8mm of main.south east, anchor=north east]
+\node[caixa, minimum width=24mm, below=5mm of main.south east, anchor=north east]
   (qdpx) {REFI-QDA\\ \texttt{.qdpx}};
 \draw[seta] (ui) -- (main);
 \draw[seta] (main.south west) ++(12mm,0) -- (db.north);
 \draw[seta] (main) -- (whisper);
 \draw[seta] (main.south east) ++(-12mm,0) -- (qdpx.north);
 \node[draw, dashed, rounded corners=3pt, fit=(ui)(main)(db)(whisper)(qdpx),
-      inner sep=4mm, label={[font=\small\itshape]below:Researcher's machine}]
+      inner sep=3mm, label={[font=\small\itshape]below:User's machine}]
       {};
 \end{tikzpicture}
 \caption{Architecture of LivreAn\'alise. Every component runs locally.}
@@ -165,22 +170,33 @@ branch only accepts a merge once they pass and the version in the manifest has
 been incremented, so that each release corresponds to one state of the
 repository.
 
-\todo{the evaluation: a hands-on workshop with a research group outside the
-development team, how many took part, what they analysed with the tool and what
-the closing questionnaire showed}
+An initial evaluation was a 42-minute session in December 2026 with four members
+of a research group outside the development team:
+a live demonstration on an interview project, a systematic mapping study coded
+with the tool, and an open discussion. No one operated the tool and no
+questionnaire was applied, so it gathered perceptions, not measurements. A
+participant who had analysed interviews recalled uploading the audio to
+a transcription website, correcting it against the recording and only then
+selecting excerpts by hand, and called the value of transcription, editing and
+coding in one place ``indisputable'' for interview work (our translation). The
+main limitation raised was PDF: the mapping study required converting each
+paper by hand, losing figures and tables; PDF support followed within days. Participants also asked to compare independent analyses,
+and suggested an unforeseen use: marking passages while reading to collect
+quotations.
 
 \section{Solution}
 
 LivreAn\'alise supports the full coding cycle in a single desktop application.
-Documents in \texttt{.docx} and plain text are imported into the project, and
-their content is copied into the project file, so moving or deleting the
-original afterwards does not break the analysis. The researcher selects an
+Documents in \texttt{.docx}, plain text and PDF are imported into the project
+and copied into the project file, so moving or deleting the original afterwards
+does not break the analysis. A PDF is not converted: it is shown page by page
+and coded by selecting text over the page, or an area such as a figure, as in
+ATLAS.ti and MAXQDA. The user selects an
 excerpt and applies a code; coded regions are highlighted in the code's colour
 and labelled in the right margin, aligned to where each excerpt begins, as
-shown in Figure~\ref{fig:codificacao}. Overlapping codings of the same code are
-merged automatically, and the extent of a quotation can be adjusted by dragging
-its ends. Documents can be edited inside the application without displacing the
-codings already made.
+shown in Figure~\ref{fig:codificacao}. The extent of a quotation can be
+adjusted by dragging its ends. Documents can be edited in the application without displacing existing
+codings.
 
 \begin{figure}[ht]
 \centering
@@ -190,87 +206,39 @@ codings already made.
 \label{fig:codificacao}
 \end{figure}
 
-The code hierarchy has exactly three levels. A \emph{code} is the atom and the
-only level a quotation attaches to. A \emph{category} is a code that contains
-other codes, a property derived from having children rather than a separate
-kind of entity, and it cannot be applied to an excerpt. A \emph{group} gathers
-categories and codes across the hierarchy. Categories and groups are always
-created from the items they gather, so a category never exists empty. The tool
-also provides per-code usage counts, a list of every excerpt of a given code,
-research notes anchored in the text, full undo and redo, named project
-checkpoints, search across the project, and typographic settings including the
-OpenDyslexic typeface.
+The hierarchy has three levels: \emph{codes}, the only level applied to
+excerpts; \emph{categories}, which gather codes; and \emph{groups}, which gather
+categories and codes across the hierarchy. The tool also provides per-code
+usage counts, a list of every excerpt of a given code, notes on excerpts, full
+undo and redo, named project checkpoints and search across the project.
 
 Two features go beyond the coding cycle itself.
-Transcription of audio and video runs \textbf{locally}, through whisper.cpp,
-with the text appearing on screen as it is recognized and a progress bar driven
-by the fraction of audio already processed; nothing is sent to any API. And the
+Transcription of audio and video runs \textbf{locally}, through whisper.cpp.
+And the
 \textbf{AI export} produces a text file describing the analysis at one of three
-scopes, from the code structure alone to the full set of documents with their
-markings, which the researcher can paste into any assistant. The file opens
+scopes: the code structure alone, a single document, or the full set of
+documents with their markings, which the user can paste into any assistant. The file opens
 with an explicit warning that the material will leave the machine and that
 participant consent and ethics approval should be checked first.
 
-Interoperability is provided through REFI-QDA \cite{refiqda}, the open
-exchange standard for qualitative analysis software: a
-\texttt{.qdpx} project can be opened, creating a new project, and any project
-can be exported back. Codes map to leaf \texttt{Code} elements,
-categories to nested \texttt{Code} elements, groups to \texttt{Set} and
-\texttt{MemberCode}, and quotations to \texttt{PlainTextSelection} and
-\texttt{Coding}.
+Through REFI-QDA, a \texttt{.qdpx} file can be opened as a new project and any
+project exported back, PDFs included, with their quotations in the form
+ATLAS.ti writes them.
 
-The benefits of the approach are threefold. There is \textbf{no cost}, which
-removes the barrier that motivated the work. There is \textbf{data
-sovereignty}, since no component requires an account, a server or a network
-connection, and the material under analysis never leaves the researcher's
-machine unless the researcher explicitly exports it. And there is \textbf{no
+These choices make the tool usable wherever passages need marking and
+coding, from qualitative studies to literature mappings and reading notes. There is \textbf{no cost}, so a university project, a company
+team or a public agency can adopt it without buying a license. There is
+\textbf{data sovereignty}: nothing requires an account, a server or a
+network, so interviews with a partner's staff stay on the
+user's machine unless explicitly exported. And there is \textbf{no
 lock-in}: the project format is open and the source is public under a free
-license, so the tool can be inspected, adapted to a method it does not yet
-support, or picked up and maintained by others if the current team stops
-working on it. A proprietary tool offers none of these, and a researcher who
-needs an analysis the tool does not perform has no recourse but to wait for the
-vendor. The tool is available at
+license, so the tool can be audited, adapted to a method it does not yet
+support, or maintained by others if the current team stops.
+The next step is a diff between two independent codings of the same
+material, so that double coding, which the collaborations above carry out by hand
+or in a paid tool, needs neither, as QualCoder, Dedoose, ReQual and Delve already
+allow. The tool is available at
 \url{https://github.com/Lucas-Tito/LivreAnalise}.
-% TODO fechar a issue #27 antes de submeter: o package.json declara MIT mas nao
-% existe arquivo LICENSE, e sem ele o padrao legal e direitos reservados.
-% "Open source" e o argumento central deste artigo.
-
-\section*{Acknowledgements}
-
-% TODO se usarem IA generativa para escrever ou revisar, a declaracao e OBRIGATORIA
-% pelo Codigo de Conduta para Autores da SBC: listar as ferramentas e dizer onde
-% foram empregadas. Pode ficar aqui ou em secao propria.
-
-% ---------------------------------------------------------------------------
-% EXEMPLOS DO TEMPLATE SBC, mantidos comentados para copiar quando precisar.
-%
-% Figura (legenda de uma linha fica centralizada):
-% \begin{figure}[ht]
-% \centering
-% \includegraphics[width=.5\textwidth]{fig1.jpg}
-% \caption{A typical figure}
-% \label{fig:exampleFig1}
-% \end{figure}
-%
-% Tabela (a legenda vem ANTES da tabela):
-% \begin{table}[ht]
-% \centering
-% \caption{Variables to be considered on the evaluation of interaction techniques}
-% \label{tab:exTable1}
-% \includegraphics[width=.7\textwidth]{table.jpg}
-% \end{table}
-%
-% Citacao: \cite{knuth:84}, \cite{boulic:91}, \cite{smith:99}
-% Referencia cruzada: Section~\ref{sec:figs}, Figure~\ref{fig:exampleFig1}
-%
-% Regras de formatacao que o template enuncia e o .sty ja aplica:
-%  - A4, coluna unica, margens 3,5 cm sup / 2,5 cm inf / 3,0 cm laterais
-%  - fonte Times 12 pt, sem cabecalho, sem rodape, sem numero de pagina
-%  - titulo de secao em negrito 13 pt, alinhado a esquerda
-%  - primeiro paragrafo da secao sem recuo, os seguintes com recuo de 1,27 cm
-%  - legendas em Helvetica 10 pt negrito
-%  - imagens em preto e branco ou tons de cinza, 600 dpi (PB) ou 150-300 dpi (cinza)
-% ---------------------------------------------------------------------------
 
 \bibliographystyle{sbc}
 \bibliography{artigo}
