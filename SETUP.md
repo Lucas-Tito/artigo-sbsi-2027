@@ -4,8 +4,9 @@ Passo a passo para quem quer escrever o artigo com pré-visualização do PDF na
 própria máquina. Leva uns 10 minutos, quase tudo é download.
 
 Quem não quiser instalar nada pode editar pelo navegador: abra o repositório no
-GitHub e aperte `.`, que o VS Code web abre no lugar. O PDF sai na aba
-**Actions** a cada push, como artifact.
+GitHub e aperte `.`, que o VS Code web abre no lugar. A cada push na master o
+PDF é recompilado e substitui o anterior na release `pdf`, sempre no mesmo
+endereço: https://github.com/Lucas-Tito/artigo-sbsi-2027/releases/download/pdf/artigo.pdf
 
 ## 1. LaTeX
 

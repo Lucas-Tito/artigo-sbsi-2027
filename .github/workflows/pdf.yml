@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,9 +22,14 @@ jobs:
           latexmk_use_lualatex: false
           args: -pdf -bibtex -interaction=nonstopmode -file-line-error
 
-      - name: Publicar o PDF
-        uses: actions/upload-artifact@v4
-        with:
-          name: artigo
-          path: artigo.pdf
-          retention-days: 30
+      # Um PDF so, sempre o da master mais recente, num endereco fixo:
+      # https://github.com/<repo>/releases/download/pdf/artigo.pdf
+      - name: Publicar o PDF na release fixa
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view pdf >/dev/null 2>&1 || \
+            gh release create pdf --title "Artigo (PDF mais recente)" --notes "PDF compilado da master."
+          gh release upload pdf artigo.pdf --clobber
+          gh release edit pdf --notes "PDF compilado do commit ${GITHUB_SHA::7} da master. Substituido a cada push."
