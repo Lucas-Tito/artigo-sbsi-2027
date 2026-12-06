@@ -7,3 +7,6 @@
 *.out
 *.synctex.gz
 artigo.pdf
+
+# transcricoes de reuniao: repo e publico, nao versionar
+reunioes/
