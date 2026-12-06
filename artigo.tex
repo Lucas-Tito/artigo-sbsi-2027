@@ -95,25 +95,23 @@ as free software, and keeps the material local as a consequence.
 
 Development started in June 2026 and has followed an iterative and incremental
 approach, with five public releases to date; the version described here is
-0.8.0, from December 2026. The team is small: two developers, one of whom is the
-first author and acts as maintainer, and one supervising researcher. The
-project is nevertheless set up to be worked on from outside it: the repository
-is public, development is tracked in open issues, and contributions arrive as
-pull requests reviewed by the maintainer.
+0.8.0, from December 2026. The repository is public, development is tracked in
+open issues, and contributions arrive as pull requests reviewed by a
+maintainer.
 
 Three design decisions, taken at the outset, have constrained every choice
 since.
 
-\textbf{The application runs locally, with no account and no server.} A project
+The application runs locally, with no account and no server. A project
 is a single file on the user's disk, so there is no infrastructure to pay
 for, no data leaving the machine, and the tool works offline.
 
-\textbf{The application embeds no AI model} and needs no API key. Rather than integrating a
+The application embeds no AI model and needs no API key. Rather than integrating a
 provider, which would imply a cost and a data transfer, the tool exports the analysis in a form that any external assistant can
 read. The integration is manual and deliberate: the user decides what
 leaves the machine, and when.
 
-\textbf{The project format is interoperable.} Adopting REFI-QDA
+The project format is interoperable. Adopting REFI-QDA
 \cite{refiqda}, the open exchange standard for qualitative analysis software,
 means a project can be moved in and out of the other tools that implement the
 standard, so choosing this one is not a commitment that locks the user
@@ -177,12 +175,12 @@ with the tool, and an open discussion. No one operated the tool and no
 questionnaire was applied, so it gathered perceptions, not measurements. A
 participant who had analysed interviews recalled uploading the audio to
 a transcription website, correcting it against the recording and only then
-selecting excerpts by hand, and called the value of transcription, editing and
-coding in one place ``indisputable'' for interview work (our translation). The
+selecting excerpts by hand, and considered having transcription, editing and
+coding in one place clearly valuable for interview work. The
 main limitation raised was PDF: the mapping study required converting each
-paper by hand, losing figures and tables; PDF support followed within days. Participants also asked to compare independent analyses,
-and suggested an unforeseen use: marking passages while reading to collect
-quotations.
+paper by hand, losing figures and tables; PDF support followed within days. Participants also asked for a way to compare two independent codings of the
+same material, showing what one coder marked and the other did not, so that the
+coders can then meet and resolve the differences.
 
 \section{Solution}
 
@@ -206,16 +204,16 @@ codings.
 \label{fig:codificacao}
 \end{figure}
 
-The hierarchy has three levels: \emph{codes}, the only level applied to
-excerpts; \emph{categories}, which gather codes; and \emph{groups}, which gather
+The hierarchy has three levels: codes, the only level applied to
+excerpts; categories, which gather codes; and groups, which gather
 categories and codes across the hierarchy. The tool also provides per-code
 usage counts, a list of every excerpt of a given code, notes on excerpts, full
 undo and redo, named project checkpoints and search across the project.
 
 Two features go beyond the coding cycle itself.
-Transcription of audio and video runs \textbf{locally}, through whisper.cpp.
+Transcription of audio and video runs locally, through whisper.cpp.
 And the
-\textbf{AI export} produces a text file describing the analysis at one of three
+AI export produces a text file describing the analysis at one of three
 scopes: the code structure alone, a single document, or the full set of
 documents with their markings, which the user can paste into any assistant. The file opens
 with an explicit warning that the material will leave the machine and that
@@ -226,12 +224,12 @@ project exported back, PDFs included, with their quotations in the form
 ATLAS.ti writes them.
 
 These choices make the tool usable wherever passages need marking and
-coding, from qualitative studies to literature mappings and reading notes. There is \textbf{no cost}, so a university project, a company
+coding, from qualitative studies to literature mappings and reading notes. There is no cost, so a university project, a company
 team or a public agency can adopt it without buying a license. There is
-\textbf{data sovereignty}: nothing requires an account, a server or a
+data sovereignty: nothing requires an account, a server or a
 network, so interviews with a partner's staff stay on the
-user's machine unless explicitly exported. And there is \textbf{no
-lock-in}: the project format is open and the source is public under a free
+user's machine unless explicitly exported. And there is no
+lock-in: the project format is open and the source is public under a free
 license, so the tool can be audited, adapted to a method it does not yet
 support, or maintained by others if the current team stops.
 The next step is a diff between two independent codings of the same
