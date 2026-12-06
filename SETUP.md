@@ -5,8 +5,9 @@ própria máquina. Leva uns 10 minutos, quase tudo é download.
 
 Quem não quiser instalar nada pode editar pelo navegador: abra o repositório no
 GitHub e aperte `.`, que o VS Code web abre no lugar. A cada push na master o
-PDF é recompilado e substitui o anterior na release `pdf`, sempre no mesmo
-endereço: https://github.com/Lucas-Tito/artigo-sbsi-2027/releases/download/pdf/artigo.pdf
+PDF é recompilado e substitui o anterior na branch `pdf`, que abre no
+visualizador do GitHub sempre no mesmo endereço:
+https://github.com/Lucas-Tito/artigo-sbsi-2027/blob/pdf/artigo.pdf
 
 ## 1. LaTeX
 

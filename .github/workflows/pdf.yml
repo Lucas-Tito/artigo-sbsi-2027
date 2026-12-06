@@ -22,14 +22,20 @@ jobs:
           latexmk_use_lualatex: false
           args: -pdf -bibtex -interaction=nonstopmode -file-line-error
 
-      # Um PDF so, sempre o da master mais recente, num endereco fixo:
-      # https://github.com/<repo>/releases/download/pdf/artigo.pdf
-      - name: Publicar o PDF na release fixa
+      # Um PDF so, sempre o da master mais recente, na branch pdf: ela guarda
+      # apenas esse arquivo, num unico commit substituido a cada push, e abre no
+      # visualizador do GitHub em https://github.com/<repo>/blob/pdf/artigo.pdf
+      - name: Publicar o PDF na branch pdf
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view pdf >/dev/null 2>&1 || \
-            gh release create pdf --title "Artigo (PDF mais recente)" --notes "PDF compilado da master."
-          gh release upload pdf artigo.pdf --clobber
-          gh release edit pdf --notes "PDF compilado do commit ${GITHUB_SHA::7} da master. Substituido a cada push."
+          mkdir "$RUNNER_TEMP/pdf"
+          cp artigo.pdf "$RUNNER_TEMP/pdf/"
+          cd "$RUNNER_TEMP/pdf"
+          git init -q -b pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artigo.pdf
+          git commit -q -m "PDF do commit ${GITHUB_SHA::7} da master"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pdf
