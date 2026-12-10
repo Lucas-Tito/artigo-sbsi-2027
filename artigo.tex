@@ -20,14 +20,15 @@
 \title{LivreAn\'alise: A Free and Open Source Desktop Tool for\\ Qualitative Data Analysis}
 
 \author{Lucas Tito\inst{1}, Tiago Tito\inst{2},
-  Graziella Lima\inst{2}, Jeferson Kenedy M. Vieira\inst{2}}
+  Graziella Lima\inst{2}, Jeferson Kenedy M. Vieira\inst{2},\\
+  Ivaldir Hon\'orio de Farias Junior\inst{1}}
 
-\address{Universidade de Pernambuco (UPE) -- Recife, PE -- Brazil
+\address{Universidade de Pernambuco (UPE) -- PE -- Brazil
 \nextinstitute
   Campus Quixad\'a -- Universidade Federal do Cear\'a (UFC)\\
   Quixad\'a, CE -- Brazil
-  \email{\{lucastito.contato,tiagotito.contato,graziellarodrigues41\}@gmail.com}
-  \email{jefersonkenedy@ufc.br}
+  \email{\{lucastito.contato,tiagotito.contato\}@gmail.com}
+  \email{\{graziellarodrigues41,ivaldirjr\}@gmail.com, jefersonkenedy@ufc.br}
 }
 
 \begin{document} 
@@ -67,7 +68,7 @@ joint meetings \cite{dingsoyr:18}. In each case transcripts are read line by lin
 are coded, and codes grouped into categories and themes and revised
 repeatedly \cite{braun:06}. When a second coder checks it, as in a study of
 practitioners from 30 companies \cite{gonzalez:23}, agreement is computed in
-ATLAS.ti.
+ATLAS.ti, a commercial software for qualitative analysis.
 
 Software support for this activity exists, but the established tools are
 proprietary. Among the tools listed in the research guides of three university
@@ -177,10 +178,11 @@ participant who had analysed interviews recalled uploading the audio to
 a transcription website, correcting it against the recording and only then
 selecting excerpts by hand, and considered having transcription, editing and
 coding in one place clearly valuable for interview work. The
-main limitation raised was PDF: the mapping study required converting each
-paper by hand, losing figures and tables; PDF support followed within days. Participants also asked for a way to compare two independent codings of the
-same material, showing what one coder marked and the other did not, so that the
-coders can then meet and resolve the differences.
+session led to three improvements: coding PDFs directly on the page, instead of
+converting each paper by hand; coding an area of a page, so that figures and
+tables are no longer lost; and comparing two independent codings of the same
+material, showing what one coder marked and the other did not. The first two
+are in version 0.8.0.
 
 \section{Solution}
 
@@ -232,10 +234,13 @@ user's machine unless explicitly exported. And there is no
 lock-in: the project format is open and the source is public under a free
 license, so the tool can be audited, adapted to a method it does not yet
 support, or maintained by others if the current team stops.
-The next step is a diff between two independent codings of the same
-material, so that double coding, which the collaborations above carry out by hand
-or in a paid tool, needs neither, as QualCoder, Dedoose, ReQual and Delve already
-allow. The tool is available at
+Two steps come next. The first is the comparison of independent codings, so
+that double coding no longer requires comparing them by hand or paying for a
+tool; QualCoder, Dedoose, ReQual and Delve already offer it. The second is a new
+evaluation: a 90-minute remote workshop in which participants operate the tool
+themselves and then answer a TAM questionnaire \cite{davis:89}, with eight
+closed items on a 1--5 scale, covering perceived usefulness, ease of use and
+intention to use, and two open questions. The tool is available at
 \url{https://github.com/Lucas-Tito/LivreAnalise}.
 
 \bibliographystyle{sbc}
